@@ -3,14 +3,13 @@ import pandas as pd
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
 
-# ===== GOOGLE SHEETS CONNECT =====
 scope = [
     "https://spreadsheets.google.com/feeds",
     "https://www.googleapis.com/auth/drive"
 ]
 
-creds = ServiceAccountCredentials.from_json_keyfile_name(
-    "service_account.json", scope
+creds = ServiceAccountCredentials.from_json_keyfile_dict(
+    st.secrets["gcp_service_account"], scope
 )
 
 client = gspread.authorize(creds)
@@ -213,5 +212,6 @@ st.dataframe(df,use_container_width=True)
 if st.button("🔄 Đồng bộ từ Google Sheets"):
 
     df = load_data()
+
 
     st.success("Đã đồng bộ")
